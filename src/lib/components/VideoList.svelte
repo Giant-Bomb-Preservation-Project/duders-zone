@@ -252,6 +252,15 @@
 		color: var(--color-text);
 	}
 
+	.metadata p {
+		overflow: hidden;
+		display: -webkit-box;
+		--description-line-count: 5;
+		line-clamp: var(--description-line-count);
+		-webkit-line-clamp: var(--description-line-count);
+		-webkit-box-orient: vertical;
+	}
+
 	.thumbnail {
 		position: relative;
 	}
@@ -326,6 +335,10 @@
 			line-height: 21px;
 		}
 
+		.metadata p {
+			--description-line-count: 4;
+		}
+
 		.mobile-hidden {
 			display: block;
 		}
@@ -352,6 +365,10 @@
 
 		.thumbnail-wrapper {
 			flex: 0 0 260px;
+		}
+
+		.metadata p {
+			--description-line-count: 5;
 		}
 	}
 </style>
