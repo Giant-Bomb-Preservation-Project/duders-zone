@@ -143,7 +143,7 @@
 <ul class={mode ?? $videoListMode}>
 	{#each paginatedVideos as video (video.id)}
 		<li>
-			<a href="{rootUri || `${base}/videos/${video.show}`}/{video.id}">
+			<a href="{base}/videos/{video.show}/{video.id}">
 				<div class="thumbnail-wrapper">
 					<div class="thumbnail">
 						<Thumbnail
