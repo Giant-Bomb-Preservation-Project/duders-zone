@@ -15,7 +15,6 @@
 		videos: Video[]
 		title: string
 		currentVideo?: Video
-		rootUri?: string
 		seeAllUrl?: string
 		mode?: VideoListMode
 		perPage?: number
@@ -28,7 +27,6 @@
 		videos,
 		title,
 		currentVideo,
-		rootUri,
 		seeAllUrl,
 		mode,
 		perPage = -1,
