@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths'
 	import Button from '$lib/components/Button.svelte'
 	import VideoList from '$lib/components/VideoList.svelte'
 	import type { PageData } from './$types'
@@ -41,6 +42,11 @@
 		<div class="empty">No videos found for "{searchQuery}"</div>
 	{:else}
 		<div class="empty">You need to search for something...</div>
+		<div class="video-hint">
+			Looking for videos with specific duders? Try the <a href="{base}/videos/all">
+				videos page
+			</a>!
+		</div>
 	{/if}
 </div>
 
@@ -103,10 +109,16 @@
 
 	.empty {
 		color: var(--color-text-muted);
-		font-size: 24px;
+		font-size: 20px;
 		font-style: italic;
-		margin: 5em 0;
+		margin: 3em 0;
 		text-align: center;
+	}
+
+	.video-hint {
+		font-size: 18px;
+		text-align: center;
+		margin: 3em 0;
 	}
 
 	@media (min-width: 576px) {
