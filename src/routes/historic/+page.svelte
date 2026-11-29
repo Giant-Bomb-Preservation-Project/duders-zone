@@ -55,7 +55,7 @@
 {:else}
 	{#if data.videos.length}
 		<section>
-			<VideoEmbed video={data.videos[0]} />
+			<VideoEmbed video={data.videos[0]} linkToVideo />
 		</section>
 	{/if}
 	<section class="container videos">
