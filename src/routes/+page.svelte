@@ -5,12 +5,10 @@
 	import Header from '$lib/components/Header.svelte'
 	import LoadingIndicator from '$lib/components/LoadingIndicator.svelte'
 	import PromoStrip from '$lib/components/PromoStrip.svelte'
-	import Splash from '$lib/components/Splash.svelte'
 	import VideoEmbed from '$lib/components/VideoEmbed.svelte'
 	import VideoList from '$lib/components/VideoList.svelte'
 	import { dataStore } from '$lib/data'
 	import promoInfinite from '$lib/images/promo-gb_infinite.png'
-	import { dateToText } from '$lib/text'
 	import { VideoListMode } from '$lib/types'
 	import type { Show, Video } from '$lib/data'
 
@@ -19,7 +17,6 @@
 		return shuffled.slice(0, n)
 	}
 
-	const historicUri = `${base}/historic/` + dateToText(new Date())
 	var loading: boolean = $state(true)
 	var shows: Show[] = $state([])
 	var randomVideos: Video[] = $state([])
@@ -49,7 +46,6 @@
 			<VideoList
 				videos={historicVideos}
 				title="This Day in Giant Bomb History"
-				rootUri={historicUri}
 				seeAllUrl={`${base}/historic`}
 				mode={VideoListMode.List}
 				sortable={false}

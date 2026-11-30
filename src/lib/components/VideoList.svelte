@@ -3,23 +3,22 @@
 	import type { Video } from '$lib/data'
 	import { VideoListMode, VideoListSorting } from '$lib/types'
 	import Header from '$lib/components/Header.svelte'
-	import Pagination from '$lib/components/Pagination.svelte'
+	import Pagination, { getPageNumberFromUrl } from '$lib/components/Pagination.svelte'
 	import Thumbnail from '$lib/components/Thumbnail.svelte'
 	import { videoListMode, videoListSorting } from '$lib/store'
 	import ListButtons from './ListButtons.svelte'
 	import { IconType } from './Icon.svelte'
 	import HostFilter from './HostFilter.svelte'
 	import { onMount } from 'svelte'
+	import { page } from '$app/state'
 
 	interface Props {
 		videos: Video[]
 		title: string
 		currentVideo?: Video
-		rootUri?: string
 		seeAllUrl?: string
 		mode?: VideoListMode
 		perPage?: number
-		pageNumber?: number | null
 		sortable?: boolean
 		filterable?: boolean
 	}
@@ -28,18 +27,14 @@
 		videos,
 		title,
 		currentVideo,
-		rootUri,
 		seeAllUrl,
 		mode,
 		perPage = -1,
-		pageNumber = null,
 		sortable = true,
 		filterable = false,
 	}: Props = $props()
 
-	// svelte-ignore state_referenced_locally
-	let filteredVideos = $state(videos) // Videos prop should never go stale, so initial state is OK
-
+	let filteredVideos = $derived(videos)
 	let filteredVideosReversed = $derived([...filteredVideos].reverse())
 	let sortedVideos = $derived(
 		$videoListSorting === VideoListSorting.NewestFirst || !sortable
@@ -49,10 +44,11 @@
 
 	let showHostFilter = $state(false)
 
+	let urlPageNumber = $derived(getPageNumberFromUrl(page.url))
 	let totalPages = $derived(perPage != -1 ? Math.ceil(sortedVideos.length / perPage) : 1)
 	let currentPage = $derived.by(() => {
-		if (!currentVideo || pageNumber) {
-			return Math.min(pageNumber ?? 1, totalPages)
+		if (!currentVideo || urlPageNumber || totalPages === 1) {
+			return Math.min(urlPageNumber ?? 1, totalPages)
 		}
 
 		// Determine which page the current video is on
@@ -143,7 +139,7 @@
 <ul class={mode ?? $videoListMode}>
 	{#each paginatedVideos as video (video.id)}
 		<li>
-			<a href="{rootUri || `${base}/videos/${video.show}`}/{video.id}">
+			<a href="{base}/videos/{video.show}/{video.id}">
 				<div class="thumbnail-wrapper">
 					<div class="thumbnail">
 						<Thumbnail
@@ -252,6 +248,15 @@
 		color: var(--color-text);
 	}
 
+	.metadata p {
+		overflow: hidden;
+		display: -webkit-box;
+		--description-line-count: 5;
+		line-clamp: var(--description-line-count);
+		-webkit-line-clamp: var(--description-line-count);
+		-webkit-box-orient: vertical;
+	}
+
 	.thumbnail {
 		position: relative;
 	}
@@ -326,6 +331,10 @@
 			line-height: 21px;
 		}
 
+		.metadata p {
+			--description-line-count: 4;
+		}
+
 		.mobile-hidden {
 			display: block;
 		}
@@ -352,6 +361,10 @@
 
 		.thumbnail-wrapper {
 			flex: 0 0 260px;
+		}
+
+		.metadata p {
+			--description-line-count: 5;
 		}
 	}
 </style>

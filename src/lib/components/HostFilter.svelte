@@ -31,11 +31,12 @@
 	let matchAnyIncludedHost = $state(false)
 	$effect(() => {
 		filteredVideos = filterActive
-			? videos.filter((v) =>
-					matchAnyIncludedHost
-						? includeHosts.some((ih) => v.hosts.find((h) => h.id === ih.id))
-						: includeHosts.every((ih) => v.hosts.find((h) => h.id === ih.id)) &&
-							excludeHosts.every((eh) => !v.hosts.find((h) => h.id === eh.id))
+			? videos.filter(
+					(v) =>
+						(matchAnyIncludedHost
+							? includeHosts.some((ih) => v.hosts.find((h) => h.id === ih.id))
+							: includeHosts.every((ih) => v.hosts.find((h) => h.id === ih.id))) &&
+						excludeHosts.every((eh) => !v.hosts.find((h) => h.id === eh.id))
 				)
 			: videos
 	})

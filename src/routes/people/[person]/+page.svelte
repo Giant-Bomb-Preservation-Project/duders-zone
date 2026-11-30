@@ -38,7 +38,7 @@
 	</section>
 
 	<section>
-		<VideoList videos={data.videos} title="Videos" perPage={24} pageNumber={data.pageNumber} />
+		<VideoList videos={data.videos} title="Videos" perPage={24} />
 	</section>
 </div>
 
