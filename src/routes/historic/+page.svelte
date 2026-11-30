@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { goto } from '$app/navigation'
-	import { base } from '$app/paths'
 	import VideoEmbed from '$lib/components/VideoEmbed.svelte'
 	import VideoList from '$lib/components/VideoList.svelte'
 	import { dateToText } from '$lib/text'
@@ -19,7 +18,7 @@
 
 	$effect(() => {
 		if (!data.date) {
-			goto(`${base}/historic/?date=${dateToText(new Date())}`, { replaceState: true })
+			goto(`?date=${dateToText(new Date())}`, { replaceState: true })
 		} else {
 			selectedMonth = data.date.getMonth() + 1
 			selectedDay = data.date.getDate()
@@ -41,7 +40,7 @@
 		const month = event.currentTarget.month.value.padStart(2, '0')
 		const day = event.currentTarget.day.value.padStart(2, '0')
 
-		goto(`${base}/historic/?date=${month}${day}`)
+		goto(`?date=${month}${day}`)
 	}
 </script>
 
@@ -75,8 +74,8 @@
 
 		{#if data.videos.length}
 			<VideoList
-				videos={data.videos.slice(0, 16)}
-				currentVideo={data.videos[0] ?? undefined}
+				videos={data.videos}
+				currentVideo={data.videos[0]}
 				title="This Day in Giant Bomb History"
 			/>
 		{:else}

@@ -1,10 +1,9 @@
 import { error, redirect } from '@sveltejs/kit'
-import { browser } from '$app/environment'
 import { base } from '$app/paths'
 import { dataStore } from '$lib/data'
 import type { EntryGenerator, PageLoad } from './$types'
 
-export const load = (({ params, url }) => {
+export const load = (({ params }) => {
 	const show = dataStore.getShowById(params.show)
 	if (show === null) throw error(404, 'Not found')
 
@@ -22,12 +21,7 @@ export const load = (({ params, url }) => {
 
 	if (video === null) throw error(404, 'Not found')
 
-	let pageNumber: number | null =
-		browser && url.searchParams.get('page')
-			? parseInt(url.searchParams.get('page') ?? '1') || 1
-			: null
-
-	return { show, video, videos, pageNumber }
+	return { show, video, videos }
 }) satisfies PageLoad
 
 export const entries: EntryGenerator = () => {

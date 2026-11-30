@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { page } from '$app/stores'
 	import VideoEmbed from '$lib/components/VideoEmbed.svelte'
 	import VideoList from '$lib/components/VideoList.svelte'
 	import type { PageData } from './$types'
@@ -23,7 +22,6 @@
 		currentVideo={data.video}
 		title={data.show.title}
 		perPage={24}
-		pageNumber={data.pageNumber}
 		filterable
 	/>
 </section>

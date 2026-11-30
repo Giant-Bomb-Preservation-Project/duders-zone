@@ -1,5 +1,14 @@
-<script lang="ts">
+<script module lang="ts">
 	import { browser } from '$app/environment'
+
+	// Returns a numeric page number from searchParams of a URL object (or null)
+	export function getPageNumberFromUrl(url: URL) {
+		if (!browser) return null
+		return parseInt(url.searchParams.get('page') ?? '') || null
+	}
+</script>
+
+<script lang="ts">
 	import { page } from '$app/state'
 	import { SvelteURLSearchParams } from 'svelte/reactivity'
 	interface Props {

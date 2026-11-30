@@ -9,7 +9,7 @@
 	}
 
 	const { data }: Props = $props()
-	const { searchQuery, videos, pageNumber } = $derived(data)
+	const { searchQuery, videos } = $derived(data)
 
 	let pageTitle = $derived(
 		(searchQuery ? `Search results: ${searchQuery}` : 'Search') + ' - Duders Zone'
@@ -34,7 +34,6 @@
 			{videos}
 			title={`Search results for: ${searchQuery}`}
 			perPage={24}
-			{pageNumber}
 			sortable={false}
 			filterable
 		/>

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { page } from '$app/stores'
 	import VideosHeader, { VideosPage } from '$lib/components/VideosHeader.svelte'
 	import VideoList from '$lib/components/VideoList.svelte'
 	import type { PageData } from './$types'
@@ -14,13 +13,7 @@
 <VideosHeader current={VideosPage.All} />
 
 <section class="container videos">
-	<VideoList
-		videos={data.videos}
-		title="All Videos"
-		perPage={24}
-		pageNumber={data.pageNumber}
-		filterable
-	/>
+	<VideoList videos={data.videos} title="All Videos" perPage={24} filterable />
 </section>
 
 <svelte:head>
