@@ -36,8 +36,8 @@
         "gb_id": 141,
         "title": "Game Mess Mornings",
         "description": "News expert Jeff Grubb is here to dish out all of the hottest news!",
-        "poster": "3776268-gamemessmorningslogo.png",
-        "logo": null
+        "poster": "media--file--game-mess-mornings-16x9-11-25-2026.jpg",
+        "logo": "media--file--1200x1200bf-12-10-2025.jpg"
     },
     {
         "id": "giant-bomb-plays",
@@ -76,8 +76,8 @@
         "gb_id": 90,
         "title": "Voicemail Dump Truck",
         "description": "If you think the GIant Bombcast spends too much time talking about Not Video Games, you're going to hate this thing.",
-        "poster": "3328803-gb_voicemaildumptruck-logo-transparent.png",
-        "logo": null
+        "poster": "media--file--voicemail-dump-truck-16x9-11-25-2026.jpg",
+        "logo": "media--file--voicemail-dump-truck-logo-11-25-2026.png"
     },
     {
         "id": "quick-looks",
@@ -91,9 +91,9 @@
         "id": "giant-bombcast",
         "gb_id": 50,
         "title": "Giant Bombcast",
-        "description": "The Giant Bombcast is the world's most beloved video game podcast, and now it's available in video form.",
-        "poster": "3380593-bombcast-logo-wide.png",
-        "logo": null
+        "description": "The Giant Bombcast is the world's most beloved video game podcast. Join us weekly as we go in-depth on the latest games and video game industry news.",
+        "poster": "media--file--bombcast-banner-2025-11-25-2026.jpg",
+        "logo": "media--file--bombcast-logo-2025-11-25-2026.png"
     },
     {
         "id": "monday-mornings-myst-with-mitch",
