@@ -53,6 +53,17 @@ function toIdentifier(text: string): string {
 		.replace(/[^\w-]/g, '')
 }
 
+// Remove HTML elements, replace some HTML-encoded charactes, and trim the text.
+function sanitizeDescription(text: string): string {
+	if (!text) {
+		return text
+	}
+
+	return text.replace(/<[^>]*>/gm, ' ')
+		.replace('&amp;', '&')
+		.trim()
+}
+
 ///
 /// Script
 ///
@@ -221,7 +232,7 @@ async function run() {
 			gb_id: video.guid,
 			show: videoShows[0],
 			title: video.title,
-			description: video.description,
+			description: sanitizeDescription(video.description),
 			date: video.date,
 			thumbnail,
 			duration: video.duration ? parseInt(video.duration) : null,
@@ -258,7 +269,7 @@ async function run() {
 			id: String(video.id),
 			show,
 			title: video.title,
-			description: video.description,
+			description: sanitizeDescription(video.description),
 			date: video.publish_date,
 			thumbnail: video.thumbnail?.url,
 			duration: null,
