@@ -60,7 +60,8 @@ function sanitizeDescription(text: string): string {
 	}
 
 	return text.replace(/<[^>]*>/gm, ' ')
-		.replace('&amp;', '&')
+		.replaceAll('&amp;', '&')
+		.replaceAll('&lt;', '<')
 		.trim()
 }
 
